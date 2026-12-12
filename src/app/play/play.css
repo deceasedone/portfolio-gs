@@ -1,0 +1,19 @@
+.play { position: fixed; inset: 0; overflow: hidden; font: 16px/1.5 var(--font-inter), system-ui, sans-serif; background: linear-gradient(#7fb6ff, #cfe6ff 70%); color: #10213d; }
+.play .bar { position: fixed; top: 14px; left: 14px; right: 14px; display: flex; gap: 8px; justify-content: flex-end; z-index: 3; }
+.play .bar a { font: 12px var(--font-silkscreen); color: #10213d; background: #fff; border: 3px solid #10213d; padding: 6px 10px; text-decoration: none; box-shadow: 3px 3px 0 #10213d; }
+.play .bar a:hover { background: #ffcf4d; }
+.play .bar a:first-child { margin-right: auto; }
+.play .cloud { position: absolute; width: 96px; height: 28px; background: #fff; box-shadow: 24px -16px 0 #fff, 48px 0 0 #fff; opacity: .9; animation: pl-drift 40s linear infinite; }
+@keyframes pl-drift { from { transform: translateX(-200px); } to { transform: translateX(110vw); } }
+.play .card { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); width: min(560px, 90vw); background: #fff; border: 4px solid #10213d; box-shadow: 8px 8px 0 #10213d; padding: 28px; text-align: center; z-index: 2; }
+.play .card h1 { font: 28px/1.2 var(--font-silkscreen); margin-bottom: 12px; }
+.play .card p { margin-bottom: 10px; }
+.play .card ul { text-align: left; margin: 14px auto 0; max-width: 40ch; font-size: 15px; }
+.play .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 18vh; background: repeating-linear-gradient(90deg, #6b4b2f 0 24px, #7a5737 24px 48px); border-top: 14px solid #5fbf4a; }
+.play .block { position: absolute; bottom: calc(18vh + 120px); width: 44px; height: 44px; background: #ffcf4d; border: 4px solid #8a5a00; display: grid; place-items: center; font: 20px var(--font-silkscreen); color: #8a5a00; }
+.play .hero { position: absolute; bottom: 18vh; left: 18vw; width: 34px; height: 44px; background: #e2705a; border: 3px solid #10213d; transition: left .08s linear; }
+.play .hero::before { content: ""; position: absolute; left: 4px; top: -18px; width: 20px; height: 16px; background: #ffd7b8; border: 3px solid #10213d; }
+.play .hero.jump { animation: pl-jump .5s steps(8); }
+@keyframes pl-jump { 50% { transform: translateY(-110px); } }
+.play .hint { position: absolute; bottom: 4vh; left: 0; right: 0; text-align: center; font: 12px var(--font-silkscreen); color: #fff; z-index: 2; }
+@media (prefers-reduced-motion: reduce) { .play .cloud, .play .hero.jump { animation: none; } }

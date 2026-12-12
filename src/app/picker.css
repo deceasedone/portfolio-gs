@@ -1,0 +1,34 @@
+/* Mode picker, scoped under .picker. Colours and the sheet itself come from drafting.css */
+.picker { display: grid; place-items: center; padding: clamp(40px, 5vw, 64px) clamp(28px, 5vw, 80px); }
+.picker .wrap { width: min(1240px, 100%); }
+.picker header { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px 32px; margin-bottom: clamp(24px, 4vh, 40px); }
+.picker h1 { font-size: clamp(30px, 4vw, 56px); font-weight: 800; font-variation-settings: "wdth" 125; letter-spacing: -0.02em; line-height: 1; text-transform: uppercase; }
+.picker header p { color: var(--muted); margin-top: 14px; font-size: 18px; line-height: 1.45; max-width: 46ch; }
+.picker .seg { background: var(--bg); margin-top: 6px; }
+
+.picker .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.picker .mode { display: flex; flex-direction: column; text-decoration: none; background: var(--bg); border: 1.5px solid var(--ink); }
+.picker .mode:focus-visible { outline-offset: 5px; }
+.picker .preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1.5px solid var(--ink); }
+.picker .preview iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
+.picker .meta { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: baseline; align-content: start; gap: 8px 12px; padding: 18px 20px 20px; }
+.picker h2 { font-size: 26px; font-weight: 800; font-variation-settings: "wdth" 120; line-height: 1.1; }
+.picker .note { font: 12px var(--mono); color: var(--muted); }
+.picker .note.stamp { border: 2px solid var(--accent); border-radius: 3px; color: var(--accent); font-weight: 600; font-size: 11px; padding: 3px 8px; transform: rotate(-5deg); }
+.picker .meta p { grid-column: 1 / -1; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.picker .go { padding: 12px 20px; border-top: 1px solid var(--line); font-weight: 600; font-size: 15px; transition: background-color .15s, color .15s; }
+.picker .mode:hover .go, .picker .mode:focus-visible .go { background: var(--ink); color: var(--bg); }
+
+.picker .pixel { position: absolute; inset: 0; background: linear-gradient(#9ec9ff, #cfe6ff 70%); }
+.picker .pixel .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; background: repeating-linear-gradient(90deg, #6b4b2f 0 16px, #7a5737 16px 32px); border-top: 8px solid #5fbf4a; }
+.picker .pixel .hero { position: absolute; left: 22%; bottom: 22%; width: 28px; height: 36px; background: #e2705a; animation: pk-hop 1.2s steps(6) infinite; }
+.picker .pixel .block { position: absolute; bottom: 44%; width: 30px; height: 30px; background: #ffcf4d; border: 3px solid #8a5a00; display: grid; place-items: center; font: 14px var(--font-silkscreen); color: #8a5a00; }
+@keyframes pk-hop { 50% { transform: translateY(-34px); } }
+
+@media (max-width: 1000px) { .picker .modes { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 640px) and (max-width: 1000px) {   /* tablet: preview beside the text */
+  .picker .mode { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; }
+  .picker .preview { grid-row: 1 / -1; border-bottom: 0; border-right: 1.5px solid var(--ink); }
+}
+@media (max-width: 720px) { .picker header { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .picker .pixel .hero { animation: none; } .picker .go { transition: none; } }

@@ -1,69 +1,59 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Link from 'next/link';
+import { portfolio } from '@/content/portfolio';
+import { PreviewFrame } from '@/components/PreviewFrame';
+import { ThemeSwitch } from './classic/ThemeSwitch';
+import './drafting.css';
+import './picker.css';
 
-export default function Home() {
+export default function ModePicker() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="drafting picker">
+      <div className="sheet" aria-hidden="true" />
+      <div className="zones" aria-hidden="true">{'ABCDEF'.split('').map(l => <span key={l}>{l}</span>)}</div>
+
+      <div className="wrap">
+        <header>
+          <div>
+            <h1>{portfolio.name}</h1>
+            <p>{portfolio.role}. Pick how you&apos;d like to look around. You can switch any time.</p>
+          </div>
+          <ThemeSwitch />
+        </header>
+
+        <main className="modes">
+          <Link className="mode" href="/classic">
+            <PreviewFrame src="/classic" title="Classic mode preview" />
+            <div className="meta">
+              <h2>Classic</h2><span className="note">Quickest read</span>
+              <p>The full portfolio on one page, as a drawing sheet. Comes in Paper and Blueprint.</p>
+            </div>
+            <span className="go">Open Classic</span>
+          </Link>
+          <Link className="mode" href="/desktop">
+            <PreviewFrame src="/desktop" title="Desktop mode preview" />
+            <div className="meta">
+              <h2>Desktop</h2><span className="note">Most to explore</span>
+              <p>The portfolio as a tiny computer. Open folders, drag windows, doodle on the sketchpad.</p>
+            </div>
+            <span className="go">Open Desktop</span>
+          </Link>
+          <Link className="mode" href="/play">
+            <div className="preview">
+              <div className="pixel" aria-hidden="true">
+                <div className="ground" />
+                <div className="block" style={{ left: '48%' }}>?</div>
+                <div className="block" style={{ left: '62%' }}>?</div>
+                <div className="hero" />
+              </div>
+            </div>
+            <div className="meta">
+              <h2>Play</h2><span className="note stamp">Coming soon</span>
+              <p>A pixel platformer where each project is a level. Being built.</p>
+            </div>
+            <span className="go">Preview Play</span>
+          </Link>
+        </main>
+      </div>
     </div>
   );
 }
