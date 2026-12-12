@@ -2,63 +2,275 @@
   {
     "id": "steam-pulse",
     "title": "Steam Pulse",
-    "desc": "Game analytics for about 10,000 Steam titles and 57M+ reviews, refreshed weekly. Update runs went from 1.8 hours to under 2.5 minutes.",
+    "desc": "See which Steam games are taking off. It tracks more than 11,000 titles, refreshed every week, and turns raw store data into charts on hype, trends and publishers.",
     "stack": [
       "Next.js",
+      "TypeScript",
       "Python",
       "BigQuery",
       "Airflow",
-      "Cloud Run"
+      "Google Cloud"
     ],
-    "image": "/projects/steam-pulse-mxkblhx1.webp",
-    "dark": true,
-    "home": true,
-    "year": 2026,
     "links": {
       "live": "https://steam-pulse.vercel.app/",
       "source": "https://github.com/deceasedone/SteamPulse"
     },
+    "image": "/projects/steam-pulse-mxkblhx1.webp",
+    "dark": true,
+    "home": true,
+    "year": 2026,
     "lines": "/projects/steam-pulse-mxkblhx1-lines.png"
   },
   {
     "id": "argus-lite",
     "title": "Argus Lite",
-    "desc": "AI research engine where five agents plan, search, fact-check and write a cited report. You approve the plan before it spends anything.",
+    "desc": "An AI research team in your browser. Five agents plan, search the web, check the findings and write a report with its sources. You approve the plan before anything runs.",
     "stack": [
       "Next.js",
       "Python",
       "FastAPI",
       "LangGraph",
-      "Tavily"
+      "RAG",
+      "Gemini"
     ],
-    "image": "/projects/argus-lite-mxkblhcp.webp",
-    "dark": true,
-    "home": true,
-    "year": 2026,
     "links": {
       "live": "https://project-argus-lite.vercel.app/",
       "source": "https://github.com/deceasedone/project-argus-lite"
     },
+    "image": "/projects/argus-lite-mxkblhcp.webp",
+    "dark": true,
+    "home": true,
+    "year": 2026,
     "lines": "/projects/argus-lite-mxkblhcp-lines.png"
   },
   {
     "id": "lumora",
     "title": "Lumora",
-    "desc": "Productivity hub with focus tools and live study rooms. Timers stay accurate even when the tab is in the background.",
+    "desc": "A calm place to focus, alone or with friends. Your timer, tasks, journal and music live in one space, with live rooms for shared timers, chat and voice calls.",
     "stack": [
       "Next.js",
       "TypeScript",
       "Express",
       "PostgreSQL",
-      "LiveKit"
+      "LiveKit",
+      "Docker"
     ],
-    "image": "/projects/lumora-mxkblgd3.webp",
-    "home": true,
-    "year": 2025,
     "links": {
       "live": "https://lumora-pink.vercel.app/",
       "source": "https://github.com/deceasedone/Lumora"
     },
+    "image": "/projects/lumora-mxkblgd3.webp",
+    "home": true,
+    "year": 2025,
     "lines": "/projects/lumora-mxkblgd3-lines.png"
+  },
+  {
+    "id": "second-brain",
+    "title": "Second Brain",
+    "desc": "One place for everything you want to remember. Save videos, posts, links and notes, sort them into folders and share your collection.",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Node.js",
+      "Express",
+      "MongoDB"
+    ],
+    "links": {
+      "live": "https://secondbrain-pi.vercel.app",
+      "source": "https://github.com/deceasedone/secondbrain"
+    },
+    "image": "/projects/second-brain-mxknlhyo.webp",
+    "dark": true,
+    "home": true,
+    "year": 2025,
+    "lines": "/projects/second-brain-mxknlhyo-lines.png"
+  },
+  {
+    "id": "semantic-search-service",
+    "title": "Semantic Search Service",
+    "desc": "A search API that understands what you mean, not just the words you type. Ask how to get your money back and it finds the refund policy.",
+    "stack": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Vector search",
+      "Redis",
+      "Docker"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/Sematic-Search-Service"
+    },
+    "home": true,
+    "year": 2026
+  },
+  {
+    "id": "learnai",
+    "title": "LearnAI",
+    "desc": "Talk to an AI tutor about any subject. It listens and answers out loud, then turns your session into notes and a quiz you can keep.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "Gemini",
+      "Vapi",
+      "Tailwind CSS"
+    ],
+    "links": {
+      "live": "https://saas-lms-omega.vercel.app",
+      "source": "https://github.com/deceasedone/saas-lms"
+    },
+    "image": "/projects/learnai-mxknb1sk.webp",
+    "home": true,
+    "year": 2025,
+    "lines": "/projects/learnai-mxknb1sk-lines.png"
+  },
+  {
+    "id": "funky-camera",
+    "title": "Funky Camera",
+    "desc": "Silly live filters for your webcam, made for fun. Turn yourself into pixels, a comic, stained glass or falling Matrix code.",
+    "stack": [
+      "JavaScript",
+      "WebGL"
+    ],
+    "links": {
+      "live": "https://deceasedone.github.io/funky-camera/",
+      "source": "https://github.com/deceasedone/funky-camera"
+    },
+    "image": "/projects/funky-camera-mxkmj62g.webp",
+    "dark": true,
+    "home": true,
+    "year": 2026,
+    "lines": "/projects/funky-camera-mxkmj62g-lines.png"
+  },
+  {
+    "id": "bone-fracture-detection",
+    "title": "Bone Fracture Detection",
+    "desc": "Upload an X-ray and it works out which bone it is, then looks for a fracture. A study project in using deep learning to support doctors.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "ResNet50"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/Bone-fracture-det"
+    },
+    "home": false,
+    "year": 2024
+  },
+  {
+    "id": "sign-language-recognition",
+    "title": "Sign Language Recognition",
+    "desc": "My final-year project. It watches a video of someone signing and recognises the gesture, by learning both the hand shapes and the movement.",
+    "stack": [
+      "Python",
+      "TensorFlow",
+      "OpenCV"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/sign_lang_translator_BTP"
+    },
+    "home": false,
+    "year": 2025
+  },
+  {
+    "id": "customer-segments",
+    "title": "Customer Segments",
+    "desc": "Groups shoppers by how they live and spend, then predicts which group a new customer belongs to through a small web app.",
+    "stack": [
+      "Python",
+      "scikit-learn",
+      "Pandas",
+      "Streamlit"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/Customer-personality-analysis"
+    },
+    "home": false,
+    "year": 2025
+  },
+  {
+    "id": "skyhack-call-center-analysis",
+    "title": "SkyHack: Call Center Analysis",
+    "desc": "A hackathon study of United Airlines support calls. It looks at why calls run long and callers wait, and suggests ways to fix it.",
+    "stack": [
+      "Python",
+      "Pandas"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/skyhack2"
+    },
+    "home": false,
+    "year": 2024
+  },
+  {
+    "id": "dijkstra-visualizer",
+    "title": "Dijkstra Visualizer",
+    "desc": "Draw walls on a grid and watch Dijkstra's algorithm search for the shortest way around them, one step at a time.",
+    "stack": [
+      "React",
+      "JavaScript",
+      "Vite"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/djikstravite"
+    },
+    "home": false,
+    "year": 2024
+  },
+  {
+    "id": "review-sentiment-classifier",
+    "title": "Review Sentiment Classifier",
+    "desc": "Reads a review and decides whether it is positive or negative. An experiment in using image-style neural networks on text.",
+    "stack": [
+      "Python",
+      "TensorFlow"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/textclassif"
+    },
+    "home": false,
+    "year": 2024
+  },
+  {
+    "id": "survey-app",
+    "title": "Survey App",
+    "desc": "Create a survey, share it and see the answers as charts. A simple full-stack app with its own sign-in.",
+    "stack": [
+      "React",
+      "Node.js",
+      "Express",
+      "MongoDB",
+      "Tailwind CSS"
+    ],
+    "links": {
+      "live": "https://surveyappl.vercel.app",
+      "source": "https://github.com/deceasedone/surveyappl"
+    },
+    "image": "/projects/survey-app-mxkmmy3j.webp",
+    "home": false,
+    "year": 2024,
+    "lines": "/projects/survey-app-mxkmmy3j-lines.png"
+  },
+  {
+    "id": "ad-blocker",
+    "title": "Ad Blocker",
+    "desc": "A tiny Chrome extension that stops ads before they load and clears away the empty boxes they leave behind.",
+    "stack": [
+      "JavaScript",
+      "Chrome Extensions"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/adblockext"
+    },
+    "home": false,
+    "year": 2024
   }
 ]
