@@ -1,7 +1,7 @@
-import Image from 'next/image';
 import type { AiExperiment, Project } from '@/content/portfolio';
 import { InView } from './InView';
-import { ProjectScreen } from '@/components/ProjectScreen';
+import { Screen } from '@/components/Screen';
+import { Sketch } from '@/components/Sketch';
 
 /** Half sketch, half screenshot printed in ink; hovering wipes in the true colours. */
 export function ProjectCard({ project: p, i }: { project: Project; i: number }) {
@@ -12,9 +12,9 @@ export function ProjectCard({ project: p, i }: { project: Project; i: number }) 
         <div className="browser">
           <div className="dots" aria-hidden="true"><i /><i /><i /></div>
           {p.image ? (
-            <ProjectScreen image={p.image} lines={p.lines} dark={p.dark} title={p.title} />
+            <Screen image={p.image} lines={p.lines} dark={p.dark} alt={`Screenshot of ${p.title}`} sizes="(max-width: 720px) 85vw, 560px" />
           ) : (
-            <div className="screen blank"><span>Screenshot to come</span></div>
+            <div className="screen"><Sketch i={i} /></div>
           )}
         </div>
       </InView>
@@ -36,17 +36,25 @@ export function ProjectCard({ project: p, i }: { project: Project; i: number }) 
   );
 }
 
-/** Pictures are printed in the sheet's own ink, and turn full colour on hover. */
-export function AiCard({ item: a }: { item: AiExperiment }) {
+/** Pictures are printed in the sheet's own ink; hovering wipes in the true colours. */
+export function AiCard({ item: a, i }: { item: AiExperiment; i: number }) {
   return (
-    <article className={a.image ? 'entry' : 'entry plain'}>
-      {a.image && <InView className={a.dark ? 'print ink-print dark' : 'print ink-print'}><Image src={a.image} alt="" fill sizes="(max-width: 720px) 85vw, 420px" /></InView>}
+    <article className="entry">
+      {a.image
+        ? <InView className="print"><Screen image={a.image} dark={a.dark} wide alt={`Screenshot of ${a.title}`} sizes="(max-width: 720px) 85vw, 420px" /></InView>
+        : <div className="print"><Sketch i={i} /></div>}
       <div className="body">
         <span className="stamp">{a.status}</span>
         <h3>{a.title}</h3>
         <p>{a.desc}</p>
         {a.stack.length > 0 && <p className="mono uses">Uses {a.stack.join(', ')}</p>}
       </div>
+      {(a.links?.live || a.links?.source) && (
+        <div className="foot">
+          {a.links.live && <a href={a.links.live}>Live site</a>}
+          {a.links.source && <a href={a.links.source}>Source</a>}
+        </div>
+      )}
     </article>
   );
 }

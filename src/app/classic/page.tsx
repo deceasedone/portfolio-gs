@@ -53,9 +53,9 @@ export default function ClassicPage() {
       </section>
 
       <section id="ai">
-        <div className="sh"><h2>AI Lab</h2><p>Experiments with language and vision models.</p></div>
+        <div className="sh"><h2>AI Lab</h2><p>Games and experiments I built with AI.</p></div>
         <Carousel label="Experiments" per={3} viewAll={{ href: '/classic/ai-lab', text: 'View all experiments' }}>
-          {P.ai.filter(a => a.home).map(a => <AiCard key={a.id} item={a} />)}
+          {P.ai.flatMap((a, i) => (a.home ? [<AiCard key={a.id} item={a} i={i} />] : []))}
         </Carousel>
       </section>
 

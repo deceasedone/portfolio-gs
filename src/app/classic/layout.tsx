@@ -3,6 +3,7 @@ import { portfolio as P } from '@/content/portfolio';
 import { ThemeSwitch } from './ThemeSwitch';
 import { CLASSIC_ROOT } from './theme';
 import { Crosshair } from './Crosshair';
+import { InkLayer } from './InkLayer';
 import { NavWave } from '@/components/NavWave';
 import '../drafting.css';
 import './classic.css';
@@ -13,6 +14,7 @@ export default function ClassicLayout({ children }: LayoutProps<'/classic'>) {
       <div className="sheet" aria-hidden="true" />
       <div className="zones" aria-hidden="true">{'ABCDEF'.split('').map(l => <span key={l}>{l}</span>)}</div>
       <Crosshair />
+      <InkLayer />
 
       <div className="page">
         <nav aria-label="Main">

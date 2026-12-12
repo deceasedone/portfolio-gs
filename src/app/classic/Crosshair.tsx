@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { DREW, isBlank } from './blank';
 import { CLASSIC_ROOT } from './theme';
 
 export function Crosshair() {
@@ -11,13 +12,16 @@ export function Crosshair() {
   useEffect(() => {
     if (!matchMedia('(hover: hover)').matches) return;
     const root = document.getElementById(CLASSIC_ROOT);
+    const hint = (target: EventTarget | null) => {
+      try { return isBlank(target) && !sessionStorage.getItem(DREW) ? '  drag to draw' : ''; } catch { return ''; }
+    };
     const move = (e: PointerEvent) => {
       root?.classList.add('aim');
       if (xh.current) xh.current.style.transform = `translateY(${e.clientY}px)`;
       if (yh.current) yh.current.style.transform = `translateX(${e.clientX}px)`;
       if (coord.current) {
         coord.current.style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 10}px)`;
-        coord.current.textContent = `x ${String(Math.round(e.clientX)).padStart(4, '0')}  y ${String(Math.round(e.clientY + scrollY)).padStart(4, '0')}`;
+        coord.current.textContent = `x ${String(Math.round(e.clientX)).padStart(4, '0')}  y ${String(Math.round(e.clientY + scrollY)).padStart(4, '0')}${hint(e.target)}`;
       }
     };
     const leave = () => root?.classList.remove('aim');

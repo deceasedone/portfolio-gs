@@ -1,11 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState, type PointerEvent as RPointerEvent, type ReactNode } from 'react';
 import { CopyEmail } from '@/components/CopyEmail';
 import { NavWave } from '@/components/NavWave';
-import { ProjectScreen } from '@/components/ProjectScreen';
+import { Screen } from '@/components/Screen';
+import { Sketch } from '@/components/Sketch';
 import { portfolio as P } from '@/content/portfolio';
 import { usedIn } from '@/content/usedIn';
 
@@ -18,7 +18,7 @@ const tint = (i: number) => TINTS[i % TINTS.length];
 function FileTile({ title, image, i, onOpen }: { title: string; image?: string; i: number; onOpen: () => void }) {
   return (
     <button className="file" onClick={onOpen}>
-      <div className="thumb" style={{ background: image ? `url(${image}) top / cover` : tint(i) }}>{!image && title[0]}</div><span>{title}</span>
+      <div className="thumb" style={{ background: image ? `url(${image}) center / cover` : tint(i) }}>{!image && <Sketch i={i} />}</div><span>{title}</span>
     </button>
   );
 }
@@ -84,7 +84,7 @@ const APPS: Record<string, App> = {
   ai: {
     title: 'AI Lab', w: 560, body: open => (
       <>
-        <p className="meta">{P.ai.length} experiments with language and vision models.</p>
+        <p className="meta">{P.ai.length} games and experiments I built with AI.</p>
         <div className="files">{P.ai.map((a, i) => <FileTile key={a.id} title={a.title} image={a.image} i={i} onOpen={() => open(`a:${a.id}`)} />)}</div>
         <p className="soon">More experiments to be added soon.</p>
       </>
@@ -131,7 +131,7 @@ for (const [i, p] of P.projects.entries()) {
   APPS[`p:${p.id}`] = {
     title: `${p.id}.app`, w: 480, body: () => (
       <>
-        <div className="shot" style={{ background: tint(i) }}>{p.image ? <ProjectScreen image={p.image} lines={p.lines} dark={p.dark} title={p.title} /> : p.title}</div>
+        <div className="shot" style={{ background: tint(i) }}>{p.image ? <Screen image={p.image} lines={p.lines} dark={p.dark} alt={`Screenshot of ${p.title}`} sizes="560px" /> : <Sketch i={i} />}</div>
         <p className="meta">{p.year}</p>
         <h3>{p.title}</h3>
         <div className="chips">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
@@ -141,15 +141,16 @@ for (const [i, p] of P.projects.entries()) {
     ),
   };
 }
-for (const a of P.ai) {
+for (const [i, a] of P.ai.entries()) {
   APPS[`a:${a.id}`] = {
     title: `${a.id}.lab`, w: 460, body: () => (
       <>
-        {a.image && <div className="shot wide"><Image src={a.image} alt="" fill sizes="460px" /></div>}
+        <div className="shot wide" style={{ background: tint(i) }}>{a.image ? <Screen image={a.image} dark={a.dark} wide alt={`Screenshot of ${a.title}`} sizes="460px" /> : <Sketch i={i} />}</div>
         <p className={`status ${a.status.toLowerCase()}`}>{a.status}</p>
         <h3>{a.title}</h3>
         <div className="chips">{a.stack.map(s => <span key={s}>{s}</span>)}</div>
         <p>{a.desc}</p>
+        <div className="btnrow">{a.links?.live && <a className="btn" href={a.links.live}>Live site</a>}{a.links?.source && <a className="btn" href={a.links.source} style={{ background: 'var(--win)' }}>Source</a>}</div>
       </>
     ),
   };

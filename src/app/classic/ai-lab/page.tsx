@@ -9,8 +9,8 @@ export default function AllExperiments() {
   return (
     <main className="all">
       <Link className="back" href="/classic#ai">Back to portfolio</Link>
-      <div className="sh"><h1>AI Lab</h1><p>{P.ai.length} experiments with language and vision models.</p></div>
-      <div className="notebook">{P.ai.map(a => <AiCard key={a.id} item={a} />)}</div>
+      <div className="sh"><h1>AI Lab</h1><p>{P.ai.length} games and experiments I built with AI.</p></div>
+      <div className="notebook">{P.ai.map((a, i) => <AiCard key={a.id} item={a} i={i} />)}</div>
       <p className="more">More experiments to be added soon.</p>
     </main>
   );
