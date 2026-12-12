@@ -1,3 +1,14 @@
+# Portfolio
+
+## Editing content
+
+- **Projects and AI lab:** run `npm run dev`, then open http://localhost:3000/admin. Add, edit, reorder, or hide items from the homepage. Changes save to `src/content/*.json` and `public/`. Commit and push to publish them.
+- **Bio, links, experience, tech stack:** edit `src/content/portfolio.ts`.
+
+`/admin` exists only under `npm run dev` (its files end in `.dev.ts` / `.dev.tsx`, see `next.config.ts`). It is not part of the live site.
+
+---
+
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
