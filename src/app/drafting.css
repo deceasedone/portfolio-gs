@@ -1,0 +1,33 @@
+/* The drawing sheet shared by the mode picker and Classic: colours for both looks,
+   grid paper, sheet border and the theme switch. Scoped under .drafting */
+.drafting, :root[data-classic-theme="light"] .drafting {           /* Paper */
+  --bg: #f3f6fa; --ink: #0e2a55; --muted: #4c6488; --grid: rgba(14,42,85,.06); --grid2: rgba(14,42,85,.11);
+  --line: rgba(14,42,85,.4); --accent: #d23f27; --paper: #ffffff;
+  --sans: var(--font-archivo), system-ui, sans-serif; --mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+:root[data-classic-theme="dark"] .drafting {                    /* Blueprint */
+  --bg: #0b2a52; --ink: #e9f1ff; --muted: #a2b9dc; --grid: rgba(255,255,255,.05); --grid2: rgba(255,255,255,.1);
+  --line: rgba(233,241,255,.4); --accent: #ffcf5c; --paper: #0e3262;
+}
+.drafting {
+  min-height: 100vh;
+  background-color: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans);
+  background-image: linear-gradient(var(--grid2) 1px, transparent 1px), linear-gradient(90deg, var(--grid2) 1px, transparent 1px),
+                    linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
+}
+.drafting a { color: inherit; }
+.drafting :focus-visible { outline: 2px dashed var(--accent); outline-offset: 3px; }
+
+.drafting .sheet { position: fixed; inset: 10px; border: 1.5px solid var(--ink); pointer-events: none; z-index: 40; }
+.drafting .sheet::before { content: ""; position: absolute; inset: 6px; border: 1px solid var(--line); }
+.drafting .zones { position: fixed; top: 10px; left: 10px; right: 10px; pointer-events: none; z-index: 41; display: flex; justify-content: space-around; font: 10px var(--mono); color: var(--muted); }
+.drafting .zones span { transform: translateY(-50%); background: var(--bg); padding: 0 4px; }
+
+.drafting .seg { display: flex; border: 1px solid var(--ink); }
+.drafting .seg button { font: 500 12px var(--mono); color: var(--ink); background: none; border: 0; padding: 6px 10px; cursor: pointer; white-space: nowrap; }
+.drafting .seg button + button { border-left: 1px solid var(--ink); }
+.drafting .seg button:hover { color: var(--accent); }
+.drafting .seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+
+@media (max-width: 880px) { .drafting .zones { display: none; } }

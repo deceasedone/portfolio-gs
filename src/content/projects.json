@@ -1,0 +1,64 @@
+[
+  {
+    "id": "steam-pulse",
+    "title": "Steam Pulse",
+    "desc": "Game analytics for about 10,000 Steam titles and 57M+ reviews, refreshed weekly. Update runs went from 1.8 hours to under 2.5 minutes.",
+    "stack": [
+      "Next.js",
+      "Python",
+      "BigQuery",
+      "Airflow",
+      "Cloud Run"
+    ],
+    "image": "/projects/steam-pulse-mxkblhx1.webp",
+    "dark": true,
+    "home": true,
+    "year": 2026,
+    "links": {
+      "live": "https://steam-pulse.vercel.app/",
+      "source": "https://github.com/deceasedone/SteamPulse"
+    },
+    "lines": "/projects/steam-pulse-mxkblhx1-lines.png"
+  },
+  {
+    "id": "argus-lite",
+    "title": "Argus Lite",
+    "desc": "AI research engine where five agents plan, search, fact-check and write a cited report. You approve the plan before it spends anything.",
+    "stack": [
+      "Next.js",
+      "Python",
+      "FastAPI",
+      "LangGraph",
+      "Tavily"
+    ],
+    "image": "/projects/argus-lite-mxkblhcp.webp",
+    "dark": true,
+    "home": true,
+    "year": 2026,
+    "links": {
+      "live": "https://project-argus-lite.vercel.app/",
+      "source": "https://github.com/deceasedone/project-argus-lite"
+    },
+    "lines": "/projects/argus-lite-mxkblhcp-lines.png"
+  },
+  {
+    "id": "lumora",
+    "title": "Lumora",
+    "desc": "Productivity hub with focus tools and live study rooms. Timers stay accurate even when the tab is in the background.",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Express",
+      "PostgreSQL",
+      "LiveKit"
+    ],
+    "image": "/projects/lumora-mxkblgd3.webp",
+    "home": true,
+    "year": 2025,
+    "links": {
+      "live": "https://lumora-pink.vercel.app/",
+      "source": "https://github.com/deceasedone/Lumora"
+    },
+    "lines": "/projects/lumora-mxkblgd3-lines.png"
+  }
+]

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "notes-to-quiz",
+    "title": "Notes to quiz",
+    "desc": "Upload lecture notes, get a spaced-repetition quiz that adapts to your mistakes.",
+    "stack": [
+      "Claude API",
+      "Next.js"
+    ],
+    "image": "/ai/notes-to-quiz-mxkar1yk.webp",
+    "home": true,
+    "status": "Live"
+  },
+  {
+    "id": "ask-my-repo",
+    "title": "Ask my repo",
+    "desc": "Chat with any GitHub repository. Answers link to the exact lines they came from.",
+    "stack": [
+      "LangChain",
+      "Vector search"
+    ],
+    "image": "/ai/ask-my-repo-mxkar2ar.webp",
+    "home": true,
+    "status": "Prototype"
+  },
+  {
+    "id": "sketch-to-ui",
+    "title": "Sketch to UI",
+    "desc": "Photograph a paper wireframe and get a working React component back.",
+    "stack": [
+      "Vision model",
+      "React"
+    ],
+    "image": "/ai/sketch-to-ui-mxkar2n7.webp",
+    "home": true,
+    "status": "Experiment"
+  },
+  {
+    "id": "voice-standup",
+    "title": "Voice standup",
+    "desc": "Speak your daily update for 60 seconds and get a tidy written summary for the team.",
+    "stack": [
+      "Whisper",
+      "Python"
+    ],
+    "image": "/ai/voice-standup-mxkar2zr.webp",
+    "home": true,
+    "status": "Experiment"
+  }
+]
