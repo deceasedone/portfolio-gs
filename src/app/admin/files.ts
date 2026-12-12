@@ -21,13 +21,13 @@ const file = (kind: Kind, v: unknown) => { const s = text(v); return new RegExp(
 function clean(kind: Kind, raw: Project | AiExperiment): Project | AiExperiment {
   const id = text(raw.id), title = text(raw.title);
   if (!/^[a-z0-9-]+$/.test(id) || !title) throw new Error('Every item needs a title.');
-  const base = { id, title, desc: text(raw.desc), stack: raw.stack.map(text).filter(Boolean), image: file(kind, raw.image), dark: raw.dark === true || undefined, home: Boolean(raw.home) };
+  const base = { id, title, desc: text(raw.desc), stack: raw.stack.map(text).filter(Boolean), links: { live: link(raw.links?.live), source: link(raw.links?.source) }, image: file(kind, raw.image), dark: raw.dark === true || undefined, home: Boolean(raw.home) };
   if (kind === 'ai') {
     const status = STATUSES.find(s => s === (raw as AiExperiment).status) ?? 'Experiment';
     return { ...base, status };
   }
   const p = raw as Project;
-  return { ...base, year: Number(p.year) || new Date().getFullYear(), links: { live: link(p.links.live), source: link(p.links.source) }, lines: file(kind, p.lines) };
+  return { ...base, year: Number(p.year) || new Date().getFullYear(), lines: file(kind, p.lines) };
 }
 
 /** Saves a whole list, in order, and removes pictures nothing uses any more. */

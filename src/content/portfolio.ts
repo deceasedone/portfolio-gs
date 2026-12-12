@@ -23,6 +23,7 @@ export type AiExperiment = {
   status: 'Live' | 'Prototype' | 'Experiment';
   desc: string;
   stack: string[];
+  links?: { live: string; source: string };
   image?: string;   // 2:1
   dark?: boolean;
   home: boolean;

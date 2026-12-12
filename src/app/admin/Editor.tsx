@@ -147,17 +147,46 @@ type FormProps = {
 
 function ItemForm({ kind, item, busy, onSave, onDelete, onCancel }: FormProps) {
   const [picture, setPicture] = useState<{ file: File; url: string } | null>(null);
+  const [pasteNote, setPasteNote] = useState('');
   useEffect(() => () => { if (picture) URL.revokeObjectURL(picture.url); }, [picture]);
+
+  const choose = (file: File) => { setPicture({ file, url: URL.createObjectURL(file) }); setPasteNote(''); };
+
+  // Ctrl+V anywhere while the form is open
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const file = [...(e.clipboardData?.files ?? [])].find(f => f.type.startsWith('image/'));
+      const typing = (e.target as HTMLElement).closest?.('input, textarea') && e.clipboardData?.getData('text/plain');
+      if (!file || typing) return; // copied text (some apps attach a picture of it) still goes into the field
+      e.preventDefault();
+      choose(file);
+    };
+    document.addEventListener('paste', onPaste);
+    return () => document.removeEventListener('paste', onPaste);
+  }, []);
+
+  async function pasteButton() {
+    try {
+      for (const item of await navigator.clipboard.read()) {
+        const type = item.types.find(t => t.startsWith('image/'));
+        if (type) return choose(new File([await item.getType(type)], 'pasted', { type }));
+      }
+      setPasteNote('There is no picture on your clipboard. Copy or snip one first.');
+    } catch {
+      setPasteNote('The browser blocked clipboard access. Press Ctrl+V instead.');
+    }
+  }
+
   const project = kind === 'projects' ? (item as Project | undefined) : undefined;
   const ai = kind === 'ai' ? (item as AiExperiment | undefined) : undefined;
 
   function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget), s = (k: string) => String(f.get(k) ?? '').trim();
-    const base = { title: s('title'), desc: s('desc'), stack: s('stack').split(',').map(x => x.trim()).filter(Boolean), image: item?.image, dark: item?.dark, home: item?.home ?? true };
+    const base = { title: s('title'), desc: s('desc'), stack: s('stack').split(',').map(x => x.trim()).filter(Boolean), links: { live: s('live'), source: s('source') }, image: item?.image, dark: item?.dark, home: item?.home ?? true };
     onSave(kind === 'ai'
       ? { ...base, status: s('status') as AiExperiment['status'] }
-      : { ...base, year: Number(s('year')), links: { live: s('live'), source: s('source') }, lines: project?.lines }, picture?.file ?? null);
+      : { ...base, year: Number(s('year')), lines: project?.lines }, picture?.file ?? null);
   }
 
   const shown = picture?.url ?? item?.image;
@@ -166,11 +195,15 @@ function ItemForm({ kind, item, busy, onSave, onDelete, onCancel }: FormProps) {
       <h2>{item ? `Edit ${item.title}` : kind === 'ai' ? 'New experiment' : 'New project'}</h2>
 
       <label className="drop" onDragOver={e => e.preventDefault()}
-        onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) setPicture({ file: f, url: URL.createObjectURL(f) }); }}>
-        {shown ? <img src={shown} alt="" className={kind} /> : <span className={`empty ${kind}`}>Choose a picture, or drop one here</span>}
-        <span className="mono">{kind === 'ai' ? 'Wide picture, twice as wide as tall works best.' : 'Screenshot, 16:9 works best. The line drawing is traced for you.'}</span>
-        <input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) setPicture({ file: f, url: URL.createObjectURL(f) }); }} />
+        onDrop={e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) choose(f); }}>
+        {shown ? <img src={shown} alt="" className={kind} /> : <span className={`empty ${kind}`}>Click to choose a picture, drop one here, or paste it</span>}
+        <span className="mono">{kind === 'ai' ? 'Any shape works, the whole picture is shown. Twice as wide as tall fills the card.' : 'Any shape works, the whole picture is shown. 16:9 fills the card. The line drawing is traced for you.'}</span>
+        <input type="file" accept="image/*" onChange={e => { const f = e.target.files?.[0]; if (f) choose(f); }} />
       </label>
+      <div className="paste">
+        <button type="button" onClick={pasteButton}>Paste image</button>
+        <span role="status">{pasteNote || 'or press Ctrl+V'}</span>
+      </div>
 
       <div className="two">
         <label>Title<input name="title" required defaultValue={item?.title} /></label>
@@ -180,12 +213,10 @@ function ItemForm({ kind, item, busy, onSave, onDelete, onCancel }: FormProps) {
       </div>
       <label>Description<textarea name="desc" rows={3} required defaultValue={item?.desc} /></label>
       <label>Built with, separated by commas<input name="stack" defaultValue={item?.stack.join(', ')} /></label>
-      {kind === 'projects' && (
-        <div className="two">
-          <label>Live site link<input name="live" defaultValue={project?.links.live} placeholder="Leave empty to hide" /></label>
-          <label>Source link<input name="source" defaultValue={project?.links.source} placeholder="Leave empty to hide" /></label>
-        </div>
-      )}
+      <div className="two">
+        <label>Live site link<input name="live" defaultValue={item?.links?.live} placeholder="Leave empty to hide" /></label>
+        <label>Source link<input name="source" defaultValue={item?.links?.source} placeholder="Leave empty to hide" /></label>
+      </div>
       <div className="actions">
         <button type="submit" className="primary" disabled={busy}>{item ? 'Save' : kind === 'ai' ? 'Add experiment' : 'Add project'}</button>
         <button type="button" onClick={onCancel}>Close</button>

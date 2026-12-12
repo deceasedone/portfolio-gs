@@ -37,10 +37,11 @@
 .admin form label { display: grid; gap: 5px; font-weight: 600; }
 .admin form input, .admin form textarea, .admin form select { width: 100%; font-weight: 400; }
 .admin form textarea { resize: vertical; }
+.admin .paste { display: flex; align-items: center; gap: 12px; color: var(--muted); }
 .admin .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .admin .drop { cursor: pointer; }
-.admin .drop img, .admin .drop .empty { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border: 1.5px dashed var(--ink); background: var(--paper); }
-.admin .drop .ai { aspect-ratio: 2 / 1; object-position: center; }
+.admin .drop img, .admin .drop .empty { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; border: 1.5px dashed var(--ink); background: var(--paper); }
+.admin .drop .ai { aspect-ratio: 2 / 1; }
 .admin .drop .empty { display: grid; place-items: center; color: var(--muted); }
 .admin .drop:hover img, .admin .drop:hover .empty, .admin .drop:focus-within img, .admin .drop:focus-within .empty { border-color: var(--accent); }
 .admin .drop input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; }
