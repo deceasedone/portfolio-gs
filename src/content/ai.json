@@ -108,7 +108,7 @@
     },
     "image": "/ai/echolith-mxkl6ef7.webp",
     "dark": true,
-    "home": false,
+    "home": true,
     "status": "Live"
   },
   {
@@ -126,7 +126,7 @@
     },
     "image": "/ai/the-endless-archipelago-mxkl472o.webp",
     "dark": true,
-    "home": false,
+    "home": true,
     "status": "Live"
   },
   {
