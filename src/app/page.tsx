@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import { portfolio } from '@/content/portfolio';
 import { PreviewFrame } from '@/components/PreviewFrame';
+import { spots, starCount } from './play/street';
+import { Valley } from './play/Valley';
 import { ThemeSwitch } from './classic/ThemeSwitch';
 import './drafting.css';
 import './picker.css';
@@ -39,18 +41,13 @@ export default function ModePicker() {
           </Link>
           <Link className="mode" href="/play">
             <div className="preview">
-              <div className="pixel" aria-hidden="true">
-                <div className="ground" />
-                <div className="block" style={{ left: '48%' }}>?</div>
-                <div className="block" style={{ left: '62%' }}>?</div>
-                <div className="hero" />
-              </div>
+              <Valley spots={spots} stars={starCount} preview />
             </div>
             <div className="meta">
-              <h2>Play</h2><span className="note stamp">Coming soon</span>
-              <p>A pixel platformer where each project is a level. Being built.</p>
+              <h2>Play</h2><span className="note">Most playful</span>
+              <p>Take an evening walk through a lantern festival and find my work along the way.</p>
             </div>
-            <span className="go">Preview Play</span>
+            <span className="go">Open Play</span>
           </Link>
         </main>
       </div>
