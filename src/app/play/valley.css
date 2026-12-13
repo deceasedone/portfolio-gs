@@ -1,0 +1,4 @@
+.valley { position: absolute; inset: 0; overflow: clip; opacity: 0; transition: opacity .6s; }
+.valley[data-ready] { opacity: 1; }
+.valley canvas { position: absolute; left: 0; bottom: 0; image-rendering: pixelated; }
+@media (prefers-reduced-motion: reduce) { .valley { transition: none; } }
