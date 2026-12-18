@@ -38,7 +38,7 @@ const THING: Record<string, string> = {
   'notes-to-quiz': 'drone',       // Undercroft Nine
   'voice-standup': 'database',    // SQL Hub
   'sketch-to-ui': 'prism',        // Lumina-Shift
-  echolith: 'monolith', 'the-endless-archipelago': 'bottle', 'planet-fates': 'planet', 'web-companion': 'robot',
+  echolith: 'monolith', 'the-endless-archipelago': 'bottle', 'planet-fates': 'planet', 'web-companion': 'robot', 'anime-mirror': 'mirror',
 };
 const LAMP: Record<string, string> = { Languages: 'lamp-code', Web: 'lamp-web', Data: 'lamp-data', AI: 'lamp-ai', Cloud: 'lamp-cloud', Tools: 'lamp-tools' };
 
