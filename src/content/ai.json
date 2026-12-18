@@ -18,6 +18,26 @@
     "status": "Live"
   },
   {
+    "id": "anime-mirror",
+    "title": "Anime Mirror",
+    "desc": "Turns your webcam into a live anime version of you, running on your own graphics card. Use it as your camera in Google Meet or Discord, and your expressions carry through.",
+    "stack": [
+      "Python",
+      "StreamDiffusion",
+      "TensorRT",
+      "MediaPipe",
+      "OpenCV"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/anime-mirror"
+    },
+    "image": "/ai/anime-mirror-mxt4v1g0.webp",
+    "dark": true,
+    "home": true,
+    "status": "Prototype"
+  },
+  {
     "id": "ascii-gen",
     "title": "ASCII Gen",
     "desc": "Turns photos, GIFs and videos into colourful ASCII art. Pick from styles like braille and themes like Matrix or Game Boy, let AI fade the background, then download it or paste it straight into a chat.",
@@ -108,7 +128,7 @@
     },
     "image": "/ai/echolith-mxkl6ef7.webp",
     "dark": true,
-    "home": true,
+    "home": false,
     "status": "Live"
   },
   {
@@ -126,7 +146,7 @@
     },
     "image": "/ai/the-endless-archipelago-mxkl472o.webp",
     "dark": true,
-    "home": true,
+    "home": false,
     "status": "Live"
   },
   {
