@@ -32,13 +32,13 @@ export type Spot = Pick<Place, 'id' | 'title' | 'art'>;
 // were added, so their ids say something else; the comments say which is which. Anything not listed is a parcel or a capsule.
 const THING: Record<string, string> = {
   'steam-pulse': 'arcade', 'argus-lite': 'magnifier', lumora: 'candle', 'second-brain': 'jar', 'semantic-search-service': 'scroll',
-  learnai: 'books', 'funky-camera': 'camera', 'bone-fracture-detection': 'xray', 'sign-language-recognition': 'hand',
+  learnai: 'books', 'funky-camera': 'camera', 'bone-fracture-detection': 'xray', 'sign-language-recognition': 'hand', 'wallpaper-go': 'monitor', 'tune-it': 'vinyl',
   'ask-my-repo': 'cube',          // Perspective Shift
   'ascii-gen': 'terminal',
   'notes-to-quiz': 'drone',       // Undercroft Nine
   'voice-standup': 'database',    // SQL Hub
   'sketch-to-ui': 'prism',        // Lumina-Shift
-  echolith: 'monolith', 'the-endless-archipelago': 'bottle', 'planet-fates': 'planet', 'web-companion': 'robot', 'anime-mirror': 'mirror',
+  echolith: 'monolith', 'the-endless-archipelago': 'bottle', 'planet-fates': 'planet', 'web-companion': 'robot', 'anime-mirror': 'mirror', 'opus-5-6-demo': 'toybox', 'element-city': 'element', 'clipboard-sanitizer': 'shield',
 };
 const LAMP: Record<string, string> = { Languages: 'lamp-code', Web: 'lamp-web', Data: 'lamp-data', AI: 'lamp-ai', Cloud: 'lamp-cloud', Tools: 'lamp-tools' };
 

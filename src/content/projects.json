@@ -19,7 +19,7 @@
     "dark": true,
     "home": true,
     "year": 2026,
-    "lines": "/projects/steam-pulse-mxkblhx1-lines.png"
+    "lines": "/projects/steam-pulse-mxkblhx1-lines.webp"
   },
   {
     "id": "argus-lite",
@@ -41,7 +41,7 @@
     "dark": true,
     "home": true,
     "year": 2026,
-    "lines": "/projects/argus-lite-mxkblhcp-lines.png"
+    "lines": "/projects/argus-lite-mxkblhcp-lines.webp"
   },
   {
     "id": "lumora",
@@ -62,7 +62,7 @@
     "image": "/projects/lumora-mxkblgd3.webp",
     "home": true,
     "year": 2025,
-    "lines": "/projects/lumora-mxkblgd3-lines.png"
+    "lines": "/projects/lumora-mxkblgd3-lines.webp"
   },
   {
     "id": "second-brain",
@@ -83,7 +83,7 @@
     "dark": true,
     "home": true,
     "year": 2025,
-    "lines": "/projects/second-brain-mxknlhyo-lines.png"
+    "lines": "/projects/second-brain-mxknlhyo-lines.webp"
   },
   {
     "id": "semantic-search-service",
@@ -105,6 +105,43 @@
     "year": 2026
   },
   {
+    "id": "tune-it",
+    "title": "Tune It",
+    "desc": "One music player for YouTube Music, Spotify and the songs on your PC, all in the same queue. Its colours follow the album cover, it moves with the beat, and lyrics keep time.",
+    "stack": [
+      "JavaScript",
+      "Electron",
+      "Node.js"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/Tune-It"
+    },
+    "image": "/projects/tune-it-my1ikuuc.webp",
+    "dark": true,
+    "home": true,
+    "year": 2026,
+    "lines": "/projects/tune-it-my1ikuuc-lines.webp"
+  },
+  {
+    "id": "wallpaper-go",
+    "title": "Wallpaper Go",
+    "desc": "Live wallpapers for Windows that barely use any memory. Play videos, GIFs and pictures on your desktop, and it pauses by itself when a window or game covers them.",
+    "stack": [
+      "C++",
+      "Win32",
+      "Direct3D 11"
+    ],
+    "links": {
+      "live": "",
+      "source": "https://github.com/deceasedone/Wallpaper-Go"
+    },
+    "image": "/projects/wallpaper-go-my1iktp8.webp",
+    "home": true,
+    "year": 2026,
+    "lines": "/projects/wallpaper-go-my1iktp8-lines.webp"
+  },
+  {
     "id": "learnai",
     "title": "LearnAI",
     "desc": "Talk to an AI tutor about any subject. It listens and answers out loud, then turns your session into notes and a quiz you can keep.",
@@ -123,7 +160,7 @@
     "image": "/projects/learnai-mxknb1sk.webp",
     "home": true,
     "year": 2025,
-    "lines": "/projects/learnai-mxknb1sk-lines.png"
+    "lines": "/projects/learnai-mxknb1sk-lines.webp"
   },
   {
     "id": "funky-camera",
@@ -141,7 +178,7 @@
     "dark": true,
     "home": true,
     "year": 2026,
-    "lines": "/projects/funky-camera-mxkmj62g-lines.png"
+    "lines": "/projects/funky-camera-mxkmj62g-lines.webp"
   },
   {
     "id": "bone-fracture-detection",
@@ -156,7 +193,7 @@
       "live": "",
       "source": "https://github.com/deceasedone/Bone-fracture-det"
     },
-    "home": true,
+    "home": false,
     "year": 2024
   },
   {
@@ -172,7 +209,7 @@
       "live": "",
       "source": "https://github.com/deceasedone/sign_lang_translator_BTP"
     },
-    "home": true,
+    "home": false,
     "year": 2025
   },
   {
@@ -256,7 +293,7 @@
     "image": "/projects/survey-app-mxkmmy3j.webp",
     "home": false,
     "year": 2024,
-    "lines": "/projects/survey-app-mxkmmy3j-lines.png"
+    "lines": "/projects/survey-app-mxkmmy3j-lines.webp"
   },
   {
     "id": "ad-blocker",

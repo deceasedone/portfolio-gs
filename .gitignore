@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# tools, editors and Windows leftovers
+.claude/
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+*.log
+*.tmp
+*.bak
+
+# anything you want to keep next to the site but never publish
+/private/

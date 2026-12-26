@@ -12,7 +12,7 @@
       "live": "https://perspective-shift.vercel.app/",
       "source": "https://github.com/deceasedone/perspective-shift"
     },
-    "image": "/ai/ask-my-repo-mxkkf9uq.webp",
+    "image": "/ai/ask-my-repo-my4f0rg3.webp",
     "dark": true,
     "home": true,
     "status": "Live"
@@ -71,10 +71,98 @@
       "live": "https://undercroft9.vercel.app/",
       "source": "https://github.com/deceasedone/Undercroft-Nine"
     },
-    "image": "/ai/notes-to-quiz-mxkk7yyx.webp",
+    "image": "/ai/notes-to-quiz-my4f1bd0.webp",
     "dark": true,
     "home": true,
     "status": "Live"
+  },
+  {
+    "id": "sketch-to-ui",
+    "title": "Lumina-Shift",
+    "desc": "A puzzle game about bending light. Reflect, split and scatter a beam to wake an ancient machine, with puzzles based on real optics.",
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "Web Audio"
+    ],
+    "links": {
+      "live": "https://lumina-shift.vercel.app/",
+      "source": "https://github.com/deceasedone/lumina-shift"
+    },
+    "image": "/ai/sketch-to-ui-my4f1s6d.webp",
+    "dark": true,
+    "home": true,
+    "status": "Live"
+  },
+  {
+    "id": "echolith",
+    "title": "Echolith",
+    "desc": "A pitch-black cave you can only see with sound. Send out a sonar pulse to glimpse the walls, but be careful, because something is listening.",
+    "stack": [
+      "JavaScript",
+      "Canvas",
+      "Web Audio"
+    ],
+    "links": {
+      "live": "https://echolith.vercel.app/",
+      "source": "https://github.com/deceasedone/echolith"
+    },
+    "image": "/ai/echolith-my4f5iq8.webp",
+    "dark": true,
+    "home": true,
+    "status": "Live"
+  },
+  {
+    "id": "the-endless-archipelago",
+    "title": "The Endless Archipelago",
+    "desc": "A cozy sailing game on a sea with no edge. Wake glowing shrines, go fishing, read messages in bottles and watch for whales.",
+    "stack": [
+      "Three.js",
+      "JavaScript",
+      "GLSL"
+    ],
+    "links": {
+      "live": "https://endless-archipelago.vercel.app/",
+      "source": "https://github.com/deceasedone/endless-archipelago"
+    },
+    "image": "/ai/the-endless-archipelago-my4f8m6c.webp",
+    "home": true,
+    "status": "Live"
+  },
+  {
+    "id": "opus-5-6-demo",
+    "title": "Experimental mini projects",
+    "desc": "Seven small things to play with, made to see what Claude Opus 5.6 can do. Fall into a black hole, collide two galaxies, or watch the Bitcoin market as a canyon.",
+    "stack": [
+      "JavaScript",
+      "WebGL",
+      "Web Audio"
+    ],
+    "links": {
+      "live": "https://deceasedone.github.io/mini-experimental-projects/",
+      "source": "https://github.com/deceasedone/mini-experimental-projects"
+    },
+    "image": "/ai/opus-5-6-demo-my1ikwfy.webp",
+    "home": true,
+    "status": "Experiment"
+  },
+  {
+    "id": "element-city",
+    "title": "Element City",
+    "desc": "Learn the periodic table by exploring a 3D city cut open like a doll's house. Find all 118 elements at work in everyday things, and use them to fix what's broken.",
+    "stack": [
+      "TypeScript",
+      "Three.js",
+      "Vite",
+      "Web Audio"
+    ],
+    "links": {
+      "live": "https://periodic-table-game-eosin.vercel.app/",
+      "source": "https://github.com/deceasedone/periodic-table-game"
+    },
+    "image": "/ai/element-city-my1ikvno.webp",
+    "home": true,
+    "status": "Prototype"
   },
   {
     "id": "voice-standup",
@@ -96,58 +184,22 @@
     "status": "Live"
   },
   {
-    "id": "sketch-to-ui",
-    "title": "Lumina-Shift",
-    "desc": "A puzzle game about bending light. Reflect, split and scatter a beam to wake an ancient machine, with puzzles based on real optics.",
+    "id": "clipboard-sanitizer",
+    "title": "Clipboard Sanitizer",
+    "desc": "Hides your private details before you paste them. Copy some text or take a screenshot, and API keys, emails, phone numbers and card numbers are blacked out, all on your own PC.",
     "stack": [
-      "JavaScript",
-      "Canvas",
-      "Web Audio"
+      "C#",
+      ".NET",
+      "Windows Forms",
+      "Windows OCR"
     ],
     "links": {
-      "live": "https://lumina-shift.vercel.app/",
-      "source": "https://github.com/deceasedone/lumina-shift"
+      "live": "",
+      "source": "https://github.com/deceasedone/screenshot-and-text-sanitizer"
     },
-    "image": "/ai/sketch-to-ui-mxkki0cu.webp",
-    "dark": true,
-    "home": true,
-    "status": "Live"
-  },
-  {
-    "id": "echolith",
-    "title": "Echolith",
-    "desc": "A pitch-black cave you can only see with sound. Send out a sonar pulse to glimpse the walls, but be careful, because something is listening.",
-    "stack": [
-      "JavaScript",
-      "Canvas",
-      "Web Audio"
-    ],
-    "links": {
-      "live": "https://echolith.vercel.app/",
-      "source": "https://github.com/deceasedone/echolith"
-    },
-    "image": "/ai/echolith-mxkl6ef7.webp",
-    "dark": true,
+    "image": "/ai/clipboard-sanitizer-my1im91a.webp",
     "home": false,
-    "status": "Live"
-  },
-  {
-    "id": "the-endless-archipelago",
-    "title": "The Endless Archipelago",
-    "desc": "A cozy sailing game on a sea with no edge. Wake glowing shrines, go fishing, read messages in bottles and watch for whales.",
-    "stack": [
-      "Three.js",
-      "JavaScript",
-      "GLSL"
-    ],
-    "links": {
-      "live": "https://endless-archipelago.vercel.app/",
-      "source": "https://github.com/deceasedone/endless-archipelago"
-    },
-    "image": "/ai/the-endless-archipelago-mxkl472o.webp",
-    "dark": true,
-    "home": false,
-    "status": "Live"
+    "status": "Prototype"
   },
   {
     "id": "planet-fates",
