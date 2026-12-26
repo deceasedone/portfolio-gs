@@ -1,12 +1,12 @@
 // What the street holds, in walking order. Everything comes from the shared content file, so it stays in step with Classic
-// and Desktop. Projects and experiments are the ones ticked "Homepage" in /admin; each of those has its own star in the sky.
+// and Desktop. Each project and experiment has its own star in the sky.
 import { portfolio as P } from '@/content/portfolio';
 import { usedIn } from '@/content/usedIn';
 
 /** Something on a shelf that can be picked up. */
 export type Item = {
   id: string; title: string; note: string;
-  thing?: string;                            // its picture on the shelf (play-art/things.mjs); without one, `image` is shown
+  thing?: string;                            // its picture on the shelf and the default logo when there is no image
   desc?: string; stack?: string[]; image?: string; links?: { live: string; source: string };
   tools?: { name: string; where: string }[];
   star?: number;
@@ -23,7 +23,6 @@ export type Place = {
   invite: string;                            // the line under its name
   items?: Item[];
   page?: Page;
-  all?: { href: string; label: string };     // where the rest can be seen
 };
 /** What the drawing needs to know about a place. */
 export type Spot = Pick<Place, 'id' | 'title' | 'art'>;
@@ -42,20 +41,18 @@ const THING: Record<string, string> = {
 };
 const LAMP: Record<string, string> = { Languages: 'lamp-code', Web: 'lamp-web', Data: 'lamp-data', AI: 'lamp-ai', Cloud: 'lamp-cloud', Tools: 'lamp-tools' };
 
-const shown = P.projects.filter(p => p.home), tried = P.ai.filter(a => a.home);
+const projects = P.projects, experiments = P.ai;
 const pictures: Item[] = [['Design', P.designs] as const, ['Art', P.art] as const].flatMap(([note, list]) => list.map((d, i) => ({ id: `${note}-${i}`, note, title: d.title, image: d.image })));
 
 export const places: Place[] = [
   { id: 'about', title: 'About me', art: 'welcome', icon: 'sign', invite: P.status, page: { kind: 'about', status: P.status, bio: P.bio, resume: P.links.resume } },
   {
     id: 'projects', title: 'Projects', art: 'shop', icon: 'stall', invite: 'Pick something up to see what it is.',
-    items: shown.map((p, i) => ({ id: p.id, title: p.title, note: `${p.year}`, desc: p.desc, stack: p.stack, image: p.image, links: p.links, thing: THING[p.id] ?? 'parcel', star: i })),
-    all: P.projects.length > shown.length ? { href: '/classic/projects', label: `See all ${P.projects.length} projects` } : undefined,
+    items: projects.map((p, i) => ({ id: p.id, title: p.title, note: `${p.year}`, desc: p.desc, stack: p.stack, image: p.image, links: p.links, thing: THING[p.id] ?? 'parcel', star: i })),
   },
   {
     id: 'ai-lab', title: 'AI Lab', art: 'machine', icon: 'vending', invite: 'Games and experiments I built with AI. Choose one.',
-    items: tried.map((a, i) => ({ id: a.id, title: a.title, note: a.status, desc: a.desc, stack: a.stack, image: a.image, links: a.links, thing: THING[a.id] ?? 'capsule', star: shown.length + i })),
-    all: P.ai.length > tried.length ? { href: '/classic/ai-lab', label: `See all ${P.ai.length} experiments` } : undefined,
+    items: experiments.map((a, i) => ({ id: a.id, title: a.title, note: a.status, desc: a.desc, stack: a.stack, image: a.image, links: a.links, thing: THING[a.id] ?? 'capsule', star: projects.length + i })),
   },
   {
     id: 'stack', title: 'Tech stack', art: 'garden', icon: 'lamp-data', invite: 'Light a lantern to see what I use, and where I used it.',
@@ -78,4 +75,4 @@ export const places: Place[] = [
   },
 ];
 export const spots: Spot[] = places.map(({ id, title, art }) => ({ id, title, art }));
-export const starCount = shown.length + tried.length;
+export const starCount = projects.length + experiments.length;

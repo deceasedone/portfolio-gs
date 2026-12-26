@@ -1,7 +1,5 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { useEffect, useEffectEvent, useRef } from 'react';
-import { Sketch } from '@/components/Sketch';
 import { PageView } from './Pages';
 import type { Item, Place } from './street';
 import { Thing } from './Thing';
@@ -23,7 +21,8 @@ export function Panel({ place, pick, last, seen, onPick, onClose, onWalk }: Prop
   useEffect(() => {
     const target = pick === null ? box.current?.querySelectorAll<HTMLButtonElement>('button.goods')[last] : box.current;
     (target ?? box.current)?.focus({ preventScroll: true });
-    box.current?.scrollTo(0, 0);
+    if (pick === null) target?.scrollIntoView({ block: 'nearest' });
+    else box.current?.scrollTo(0, 0);
   }, [place.id, pick, last]);
 
   const onKey = useEffectEvent((e: KeyboardEvent) => {
@@ -53,7 +52,7 @@ export function Panel({ place, pick, last, seen, onPick, onClose, onWalk }: Prop
       <button type="button" className="close" onClick={onClose} aria-label={`Leave ${place.title}`}>×</button>
       {item ? (
         <>
-          <Picked item={item} index={pick ?? 0} />
+          <Picked item={item} art={place.art} />
           <p className="steps">
             <button type="button" onClick={() => onPick(null)}>{place.art === 'garden' ? 'All lanterns' : 'Put it back'}</button>
             {items.length > 1 && <button type="button" onClick={() => step(1)}>Next →</button>}
@@ -76,18 +75,19 @@ export function Panel({ place, pick, last, seen, onPick, onClose, onWalk }: Prop
               {Array.from({ length: (COLUMNS - (items.length % COLUMNS)) % COLUMNS }, (_, i) => <li key={i} className="spare" aria-hidden="true"><span className="goods"><span /><span className="name" /></span></li>)}
             </ul>
           )}
-          {place.all && <p className="all"><Link href={place.all.href}>{place.all.label}</Link></p>}
         </>
       )}
     </section>
   );
 }
 
-function Picked({ item, index }: { item: Item; index: number }) {
+function Picked({ item, art }: { item: Item; art: Place['art'] }) {
   const { title, note, thing, desc, stack, image, links, tools } = item;
   return (
     <>
-      {!tools && <div className="shot">{image ? <Image key={image} src={image} alt={desc ? `Screenshot of ${title}` : title} fill sizes="460px" /> : <Sketch i={index} />}</div>}
+      {!tools && <div className={`shot${image ? '' : ' default-logo'}`}>
+        {image ? <Image key={image} src={image} alt={desc ? `Screenshot of ${title}` : title} fill sizes="460px" /> : <Thing name={thing ?? (art === 'machine' ? 'capsule' : 'parcel')} />}
+      </div>}
       <div className="words">
         <div className="head">{thing && <Thing name={thing} />}<div><p className="note">{note}</p><h2 id="panel-title">{title}</h2></div></div>
         {desc && <p>{desc}</p>}

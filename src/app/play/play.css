@@ -21,6 +21,8 @@
 @keyframes panel-in { from { opacity: 0; transform: translateY(14px); } }
 .play .shot { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #171a41; color: #b4a8e6; --accent: #ffc862; border-bottom: 4px solid #fff3df; }
 .play .shot img { object-fit: cover; object-position: top; }
+.play .shot.default-logo { display: grid; place-items: center; --k: 5; background: #452744; }
+.play .panel[data-art="machine"] .shot.default-logo { background: #3c2f78; }
 .play .words { padding: 14px 20px 20px; }
 .play .panel h2 { font: 24px/1.2 var(--font-silkscreen); color: #ffd27a; }
 .play .note { font: 12px var(--font-silkscreen); color: #c9b3d6; margin-bottom: 2px; }
