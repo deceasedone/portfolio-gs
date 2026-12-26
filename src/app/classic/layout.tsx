@@ -4,9 +4,15 @@ import { ThemeSwitch } from './ThemeSwitch';
 import { CLASSIC_ROOT } from './theme';
 import { Crosshair } from './Crosshair';
 import { InkLayer } from './InkLayer';
+import { PhoneMenu } from './PhoneMenu';
 import { NavWave } from '@/components/NavWave';
 import '../drafting.css';
 import './classic.css';
+
+const SECTIONS = [
+  { href: '/classic#about', text: 'About' }, { href: '/classic#work', text: 'Projects' }, { href: '/classic#stack', text: 'Stack' },
+  { href: '/classic#ai', text: 'AI Lab' }, { href: '/classic#designs', text: 'Design & Art' }, { href: '/classic#contact', text: 'Contact' },
+];
 
 export default function ClassicLayout({ children }: LayoutProps<'/classic'>) {
   return (
@@ -19,14 +25,7 @@ export default function ClassicLayout({ children }: LayoutProps<'/classic'>) {
       <div className="page">
         <nav aria-label="Main">
           <Link className="mark" href="/classic#top">G. Sinha</Link>
-          <ul>
-            <li><Link href="/classic#about">About</Link></li>
-            <li><Link href="/classic#work">Projects</Link></li>
-            <li><Link href="/classic#stack">Stack</Link></li>
-            <li><Link href="/classic#ai">AI Lab</Link></li>
-            <li><Link href="/classic#designs">Design & Art</Link></li>
-            <li><Link href="/classic#contact">Contact</Link></li>
-          </ul>
+          <ul>{SECTIONS.map(s => <li key={s.href}><Link href={s.href}>{s.text}</Link></li>)}</ul>
           <NavWave id="classic" className="controls">
             <div className="modesw" role="group" aria-label="Mode">
               <Link className="tbtn" href="/desktop">Desktop mode</Link>
@@ -34,6 +33,7 @@ export default function ClassicLayout({ children }: LayoutProps<'/classic'>) {
             </div>
             <ThemeSwitch />
           </NavWave>
+          <PhoneMenu sections={SECTIONS} resume={P.links.resume} />
         </nav>
 
         {children}

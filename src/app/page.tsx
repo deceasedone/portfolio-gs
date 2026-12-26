@@ -1,15 +1,22 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { portfolio } from '@/content/portfolio';
 import { PreviewFrame } from '@/components/PreviewFrame';
 import { spots, starCount } from './play/street';
 import { Valley } from './play/Valley';
 import { ThemeSwitch } from './classic/ThemeSwitch';
+import { Crosshair } from './classic/Crosshair';
+import { InkLayer } from './classic/InkLayer';
 import './drafting.css';
 import './picker.css';
 
+export const metadata: Metadata = { alternates: { canonical: '/' } };
+
 export default function ModePicker() {
   return (
-    <div className="drafting picker">
+    <div id="home-root" className="drafting picker">
+      <Crosshair rootId="home-root" />
+      <InkLayer rootId="home-root" />
       <div className="sheet" aria-hidden="true" />
       <div className="zones" aria-hidden="true">{'ABCDEF'.split('').map(l => <span key={l}>{l}</span>)}</div>
 
@@ -24,7 +31,7 @@ export default function ModePicker() {
 
         <main className="modes">
           <Link className="mode" href="/classic">
-            <PreviewFrame src="/classic" title="Classic mode preview" />
+            <PreviewFrame src="/classic" title="Classic mode preview" pictures={{ light: '/previews/classic-light.webp', dark: '/previews/classic-dark.webp' }} />
             <div className="meta">
               <h2>Classic</h2><span className="note">Quickest read</span>
               <p>The full portfolio on one page, as a drawing sheet. Comes in Paper and Blueprint.</p>
@@ -32,7 +39,7 @@ export default function ModePicker() {
             <span className="go">Open Classic</span>
           </Link>
           <Link className="mode" href="/desktop">
-            <PreviewFrame src="/desktop" title="Desktop mode preview" />
+            <PreviewFrame src="/desktop" title="Desktop mode preview" pictures={{ light: '/previews/desktop.webp' }} />
             <div className="meta">
               <h2>Desktop</h2><span className="note">Most to explore</span>
               <p>The portfolio as a tiny computer. Open folders, drag windows, doodle on the sketchpad.</p>

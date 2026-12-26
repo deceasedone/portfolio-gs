@@ -43,7 +43,7 @@
   .desk .titlebar:active { cursor: grabbing; }
   .desk .titlebar h2 { flex: 1; font: 400 13px var(--font-silkscreen); }
   .desk .titlebar button { all: unset; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 50%; display: grid; place-items: center; font: 700 12px var(--font-instrument); cursor: pointer; background: var(--win); }
-  .desk .titlebar button:hover { background: var(--tomato); color: var(--win); }
+  .desk .titlebar button:hover { background: var(--tomato); color: var(--ink); }
   .desk .titlebar button:focus-visible { outline: 3px solid var(--tomato); }
   .desk .body { padding: 18px 20px; overflow: auto; user-select: text; max-height: 62vh; }
   .desk .body h3 { font-size: 26px; line-height: 1.1; letter-spacing: -0.02em; margin-bottom: 10px; }
@@ -113,7 +113,7 @@
   .desk canvas.sketch { display: block; touch-action: none; cursor: crosshair; background: var(--win); border-radius: 0 0 6px 6px; }
 
   .desk .taskbar { position: fixed; left: 0; right: 0; bottom: 0; height: 48px; background: var(--win); border-top: 2px solid var(--ink); display: flex; align-items: center; gap: 8px; padding: 0 10px; z-index: 9999; }
-  .desk .start { all: unset; font: 13px var(--font-silkscreen); padding: 5px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--tomato); color: var(--win); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); text-decoration: none; }
+  .desk .start { all: unset; font: 13px var(--font-silkscreen); padding: 5px 12px; border: 2px solid var(--ink); border-radius: 6px; background: var(--tomato); color: var(--ink); cursor: pointer; box-shadow: 2px 2px 0 var(--ink); text-decoration: none; }
   .desk .modes { display: flex; align-items: center; gap: 8px; }
   .desk .wave a { animation: desk-hop .45s calc(var(--i) * 120ms) cubic-bezier(.3,0,.2,1); }
   @keyframes desk-hop { 40% { transform: translateY(-7px); background: var(--mint); color: var(--ink); } }

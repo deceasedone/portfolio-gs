@@ -112,9 +112,9 @@ const APPS: Record<string, App> = {
         <p>{P.status}.</p>
         <div className="btnrow">
           <a className="btn" href={P.links.resume} download>Résumé (PDF)</a>
-          <a className="btn" href={P.links.github} style={{ background: 'var(--win)' }}>GitHub</a>
-          <a className="btn" href={P.links.linkedin} style={{ background: 'var(--win)' }}>LinkedIn</a>
-          <a className="btn" href={P.links.coding} style={{ background: 'var(--win)' }}>Coding profiles</a>
+          <a className="btn" href={P.links.github} target="_blank" rel="noreferrer" style={{ background: 'var(--win)' }}>GitHub</a>
+          <a className="btn" href={P.links.linkedin} target="_blank" rel="noreferrer" style={{ background: 'var(--win)' }}>LinkedIn</a>
+          <a className="btn" href={P.links.coding} target="_blank" rel="noreferrer" style={{ background: 'var(--win)' }}>Coding profiles</a>
         </div>
       </>
     ),
@@ -136,7 +136,7 @@ for (const [i, p] of P.projects.entries()) {
         <h3>{p.title}</h3>
         <div className="chips">{p.stack.map(s => <span key={s}>{s}</span>)}</div>
         <p>{p.desc}</p>
-        <div className="btnrow">{p.links.live && <a className="btn" href={p.links.live}>Live site</a>}{p.links.source && <a className="btn" href={p.links.source} style={{ background: 'var(--win)' }}>Source</a>}</div>
+        <div className="btnrow">{p.links.live && <a className="btn" href={p.links.live} target="_blank" rel="noreferrer">Live site</a>}{p.links.source && <a className="btn" href={p.links.source} target="_blank" rel="noreferrer" style={{ background: 'var(--win)' }}>Source</a>}</div>
       </>
     ),
   };
@@ -150,7 +150,7 @@ for (const [i, a] of P.ai.entries()) {
         <h3>{a.title}</h3>
         <div className="chips">{a.stack.map(s => <span key={s}>{s}</span>)}</div>
         <p>{a.desc}</p>
-        <div className="btnrow">{a.links?.live && <a className="btn" href={a.links.live}>Live site</a>}{a.links?.source && <a className="btn" href={a.links.source} style={{ background: 'var(--win)' }}>Source</a>}</div>
+        <div className="btnrow">{a.links?.live && <a className="btn" href={a.links.live} target="_blank" rel="noreferrer">Live site</a>}{a.links?.source && <a className="btn" href={a.links.source} target="_blank" rel="noreferrer" style={{ background: 'var(--win)' }}>Source</a>}</div>
       </>
     ),
   };
@@ -204,7 +204,7 @@ export function Desktop() {
   }, [top, close]);
 
   return (
-    <div className="desk">
+    <main className="desk">
       <h1 className="wall" aria-label={P.name}><b>{P.first.toLowerCase()}<br />{P.last.toLowerCase()}</b><span>{P.role}</span></h1>
 
       <nav className="icons" aria-label="Desktop">
@@ -241,7 +241,7 @@ export function Desktop() {
         </div>
         <Clock />
       </div>
-    </div>
+    </main>
   );
 }
 

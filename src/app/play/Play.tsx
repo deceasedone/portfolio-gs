@@ -92,13 +92,13 @@ export function Play({ places, stars }: { places: Place[]; stars: number }) {
     : ['Arrow keys to choose, E to pick up, Esc to leave', 'Tap something to pick it up'];
 
   return (
-    <>
+    <main>
       <Valley spots={places} stars={stars} open={open} near={near} pick={pick} star={item?.star ?? null} found={found} busy={map} finale={finale}
         onNear={setNear} onPass={setHere} onOpen={visit} onLeave={leave} onCue={cue} />
       {place && <Panel place={place} pick={pick} last={last} seen={seen} onPick={choose} onClose={close} onWalk={leave} />}
       {map && <ValleyMap places={places} seen={seen} here={here} ended={ended} onGo={visit} onClose={toggleMap} onReplay={() => { setMap(false); celebrate(); }} onForget={forget} />}
       {thanks && !place && !map && <Ending stars={stars} onHello={() => visit(places.findIndex(p => p.id === 'contact'))} onClose={quietDown} />}
-      <main className="hud" id="play-hud">
+      <div className="hud" id="play-hud">
         <div>
           <h1>Lantern Valley</h1>
           <p role="status">
@@ -113,7 +113,7 @@ export function Play({ places, stars }: { places: Place[]; stars: number }) {
           </p>
           <p className="keys"><span className="for-keys">{keys}</span><span className="for-touch">{touch}</span></p>
         </div>
-      </main>
-    </>
+      </div>
+    </main>
   );
 }

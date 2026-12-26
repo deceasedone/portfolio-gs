@@ -9,17 +9,17 @@ const SVG = 'http://www.w3.org/2000/svg';
 const CHUNK = 250; // points per <path>; long strokes are split so each update stays cheap
 
 /** Drag on empty background to draw. Nothing is stored, so a reload or a new page starts clean. */
-export function InkLayer() {
-  return <Ink key={usePathname()} />;
+export function InkLayer({ rootId = CLASSIC_ROOT }: { rootId?: string }) {
+  return <Ink key={usePathname()} rootId={rootId} />;
 }
 
-function Ink() {
+function Ink({ rootId = CLASSIC_ROOT }: { rootId?: string }) {
   const layer = useRef<SVGGElement>(null);
   const tip = useRef<SVGCircleElement>(null);
   const [strokes, setStrokes] = useState(0);
 
   useEffect(() => {
-    const root = document.getElementById(CLASSIC_ROOT), g = layer.current;
+    const root = document.getElementById(rootId), g = layer.current;
     if (!root || !g) return;
 
     let stroke: SVGGElement | null = null, path: SVGPathElement | null = null;
@@ -99,7 +99,7 @@ function Ink() {
       removeEventListener('keydown', onKey);
       root.classList.remove('drawing');
     };
-  }, []);
+  }, [rootId]);
 
   return (
     <>

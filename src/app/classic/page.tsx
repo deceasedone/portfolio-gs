@@ -6,7 +6,11 @@ import { CopyEmail } from '@/components/CopyEmail';
 import { Plotter } from './Plotter';
 import { TechStack } from './TechStack';
 
-export const metadata: Metadata = { title: 'Classic' };
+export const metadata: Metadata = {
+  title: { absolute: `${P.name} | ${P.role}: projects, experience and contact` },
+  description: `${P.tagline} See my projects, experience, tech stack and AI experiments.`,
+  alternates: { canonical: '/classic' },
+};
 
 export default function ClassicPage() {
   return (
@@ -18,6 +22,7 @@ export default function ClassicPage() {
             <span className="dim" aria-hidden="true"><i /><span>{P.role}</span><b /></span>
           </h1>
           <p className="intro">{P.tagline}</p>
+          <p className="acts"><a className="solid" href={P.links.resume} download>Download résumé</a><a href="#contact">Get in touch</a></p>
         </div>
         <Plotter />
         <dl className="tblock">
@@ -41,7 +46,7 @@ export default function ClassicPage() {
       </section>
 
       <section id="work">
-        <div className="sh"><h2>Projects</h2><p>Each one designed and built end to end, from first sketch to finished screen.</p></div>
+        <div className="sh"><h2>Projects</h2><p>Web apps, data tools and machine learning projects.</p></div>
         <Carousel label="Projects" per={2} viewAll={{ href: '/classic/projects', text: 'View all projects' }}>
           {P.projects.flatMap((p, i) => (p.home ? [<ProjectCard key={p.id} project={p} i={i} />] : []))}
         </Carousel>
@@ -82,9 +87,9 @@ export default function ClassicPage() {
             <a className="dl" href={P.links.resume} download>Download résumé (PDF)</a>
           </div>
           <ul>
-            <li><span>GitHub</span><a href={P.links.github}>deceasedone</a></li>
-            <li><span>LinkedIn</span><a href={P.links.linkedin}>gaurav-sinha</a></li>
-            <li><span>Coding</span><a href={P.links.coding}>LeetCode, Codeforces, CSES</a></li>
+            <li><span>GitHub</span><a href={P.links.github} target="_blank" rel="noreferrer">deceasedone</a></li>
+            <li><span>LinkedIn</span><a href={P.links.linkedin} target="_blank" rel="noreferrer">gaurav-sinha</a></li>
+            <li><span>Coding</span><a href={P.links.coding} target="_blank" rel="noreferrer">LeetCode, Codeforces, CSES</a></li>
             <li><span>Now</span>{P.status}</li>
           </ul>
         </div>

@@ -1,0 +1,10 @@
+.lost { display: grid; place-items: center; padding: 48px 32px; }
+.lost main { max-width: 560px; background: var(--bg); }
+.lost svg { display: block; width: min(320px, 100%); margin-bottom: 30px; }
+.lost svg .acc { stroke: var(--accent); }
+.lost h1 { font-weight: 800; font-variation-settings: "wdth" 118; font-size: clamp(30px, 5vw, 46px); line-height: 1.05; margin-bottom: 14px; }
+.lost p { font-size: 18px; color: var(--muted); }
+.lost .ways { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.lost .ways a { font-weight: 600; font-size: 16px; color: var(--ink); background: var(--bg); padding: 11px 20px; border: 1.5px solid var(--ink); text-decoration: none; }
+.lost .ways a:first-child { background: var(--ink); color: var(--bg); }
+.lost .ways a:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }

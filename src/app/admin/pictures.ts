@@ -80,6 +80,6 @@ export async function preparePictures(kind: 'projects' | 'ai', file: File): Prom
   form.set('image', await blob(draw(img, 1600, 900).canvas, 'image/webp', 0.88), 'image.webp');
   const { canvas, ctx } = draw(img, 960, 540);
   ctx.putImageData(trace(ctx.getImageData(0, 0, 960, 540)), 0, 0);
-  form.set('lines', await blob(canvas, 'image/png'), 'lines.png');
+  form.set('lines', await blob(canvas, 'image/webp', 0.8), 'lines.webp');
   return form;
 }

@@ -64,5 +64,5 @@ export async function savePictures(kind: Kind, id: string, form: FormData): Prom
   };
   const image = await put('image', `${id}-${stamp}.webp`);
   if (!image) throw new Error('No picture received.');
-  return { image, dark: form.get('dark') === 'yes', lines: await put('lines', `${id}-${stamp}-lines.png`) };
+  return { image, dark: form.get('dark') === 'yes', lines: await put('lines', `${id}-${stamp}-lines.webp`) };
 }

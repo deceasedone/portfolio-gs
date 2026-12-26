@@ -4,7 +4,7 @@ import { Screen } from '@/components/Screen';
 import { Sketch } from '@/components/Sketch';
 
 /** Half sketch, half screenshot printed in ink; hovering wipes in the true colours. */
-export function ProjectCard({ project: p, i }: { project: Project; i: number }) {
+export function ProjectCard({ project: p, i, heading: H = 'h3' }: { project: Project; i: number; heading?: 'h2' | 'h3' }) {
   return (
     <article className="detail">
       <InView className="fig">
@@ -21,14 +21,14 @@ export function ProjectCard({ project: p, i }: { project: Project; i: number }) 
       <div className="cap">
         <div className="main">
           <span className="mono">Detail {String.fromCharCode(65 + (i % 26))}, {p.year}</span>
-          <h3>{p.title}</h3>
+          <H>{p.title}</H>
           <p>{p.desc}</p>
         </div>
         <div className="meta">
           <span className="mono">{p.stack.map(s => <span key={s}>{s}<br /></span>)}</span>
           <div className="links">
-            {p.links.live && <a href={p.links.live}>Live site</a>}
-            {p.links.source && <a href={p.links.source}>Source</a>}
+            {p.links.live && <a href={p.links.live} target="_blank" rel="noreferrer">Live site</a>}
+            {p.links.source && <a href={p.links.source} target="_blank" rel="noreferrer">Source</a>}
           </div>
         </div>
       </div>
@@ -37,7 +37,7 @@ export function ProjectCard({ project: p, i }: { project: Project; i: number }) 
 }
 
 /** Pictures are printed in the sheet's own ink; hovering wipes in the true colours. */
-export function AiCard({ item: a, i }: { item: AiExperiment; i: number }) {
+export function AiCard({ item: a, i, heading: H = 'h3' }: { item: AiExperiment; i: number; heading?: 'h2' | 'h3' }) {
   return (
     <article className="entry">
       {a.image
@@ -45,14 +45,14 @@ export function AiCard({ item: a, i }: { item: AiExperiment; i: number }) {
         : <div className="print"><Sketch i={i} /></div>}
       <div className="body">
         <span className="stamp">{a.status}</span>
-        <h3>{a.title}</h3>
+        <H>{a.title}</H>
         <p>{a.desc}</p>
         {a.stack.length > 0 && <p className="mono uses">Uses {a.stack.join(', ')}</p>}
       </div>
       {(a.links?.live || a.links?.source) && (
         <div className="foot">
-          {a.links.live && <a href={a.links.live}>Live site</a>}
-          {a.links.source && <a href={a.links.source}>Source</a>}
+          {a.links.live && <a href={a.links.live} target="_blank" rel="noreferrer">Live site</a>}
+          {a.links.source && <a href={a.links.source} target="_blank" rel="noreferrer">Source</a>}
         </div>
       )}
     </article>

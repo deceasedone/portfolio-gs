@@ -30,6 +30,7 @@ export type AiExperiment = {
 };
 
 export const portfolio = {
+  url: 'https://gsinha-portfolio.vercel.app', // the live address, used for link previews and search engines
   name: 'Gaurav Sinha',
   first: 'Gaurav',
   last: 'Sinha',
@@ -59,9 +60,9 @@ export const portfolio = {
   ] as TimelineItem[],
   stack: {
     Languages: ['Python', 'Java', 'JavaScript', 'TypeScript', 'C++', 'C#'],
-    Web: ['React', 'Next.js', 'Node.js', 'Express', 'Spring Boot', 'FastAPI', 'REST APIs', 'Drupal'],
+    Web: ['React', 'Next.js', 'Node.js', 'Express', 'Spring Boot', 'FastAPI', 'REST APIs', 'Drupal', 'Three.js'],
     Data: ['SQL', 'PostgreSQL', 'MongoDB', 'BigQuery', 'dbt', 'Airflow'],
-    AI: ['LangGraph', 'LangChain', 'RAG', 'Vector search', 'Gemini', 'OpenAI', 'Tavily'],
+    AI: ['LangGraph', 'LangChain', 'RAG', 'Vector search', 'Gemini', 'OpenAI', 'Tavily', 'TensorFlow', 'scikit-learn', 'OpenCV'],
     Cloud: ['Google Cloud', 'AWS EKS', 'Docker', 'Cloudflare', 'CI/CD'],
     Tools: ['Git and GitHub', 'Figma', 'Claude Code', 'Cursor'],
   } as Record<string, string[]>,

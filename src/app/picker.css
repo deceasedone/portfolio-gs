@@ -11,6 +11,8 @@
 .picker .mode:focus-visible { outline-offset: 5px; }
 .picker .preview { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-bottom: 1.5px solid var(--ink); }
 .picker .preview:has(.valley) { background: linear-gradient(#40306e, #d9657a 65%, #24163c 85%); }
+.picker .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+:root[data-classic-theme="dark"] .picker .on-light, :root:not([data-classic-theme="dark"]) .picker .on-dark { display: none; }
 .picker .preview iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; pointer-events: none; }
 .picker .meta { flex: 1; display: grid; grid-template-columns: 1fr auto; align-items: baseline; align-content: start; gap: 8px 12px; padding: 18px 20px 20px; }
 .picker h2 { font-size: 26px; font-weight: 800; font-variation-settings: "wdth" 120; line-height: 1.1; }
